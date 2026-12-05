@@ -85,7 +85,7 @@ src/
 
 ## How data works today
 
-All data lives in `src/lib/store.ts`, which saves to the browser's `localStorage`. Every screen reads and writes through that one file. When the backend is ready, only `store.ts` needs to change: its functions will call the API instead of browser storage, and the screens stay the same.
+All data lives in `connect-web/src/lib/store.ts`, which saves to the browser's `localStorage`. Every screen reads and writes through that one file. When the backend is ready, only `store.ts` needs to change: its functions will call the API instead of browser storage, and the screens stay the same.
 
 ### Limitations of the prototype
 
