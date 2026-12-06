@@ -5,12 +5,12 @@ import { btn, card, field } from './ui'
 
 export default function AuthForm() {
   const [reg, setReg] = useState(false)
-  const [f, setF] = useState({ name: '', username: '', password: '' })
+  const [f, setF] = useState({ name: '', username: '', email: '', password: '' })
   const [err, setErr] = useState(''), [busy, setBusy] = useState(false)
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value })
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setErr('')
-    try { reg ? await actions.signup(f.username, f.name, f.password) : await actions.login(f.username, f.password) }
+    try { reg ? await actions.signup(f.email, f.username, f.name, f.password) : await actions.login(f.email, f.password) }
     catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
   }
   return (
@@ -26,8 +26,9 @@ export default function AuthForm() {
         </div>
         <div className="space-y-2.5">
           {reg && <input className={field} placeholder="Display name" value={f.name} onChange={set('name')} />}
-          <input className={field} placeholder="Username" autoCapitalize="none" value={f.username} onChange={set('username')} />
-          <input className={field} type="password" placeholder="Password (min 8 characters)" value={f.password} onChange={set('password')} />
+          {reg && <input className={field} placeholder="Username" autoCapitalize="none" value={f.username} onChange={set('username')} />}
+          <input className={field} type="email" placeholder="Email" autoCapitalize="none" autoComplete="email" value={f.email} onChange={set('email')} />
+          <input className={field} type="password" placeholder="Password (min 8 characters)" autoComplete={reg ? 'new-password' : 'current-password'} value={f.password} onChange={set('password')} />
         </div>
         <p className="mt-2 min-h-6 text-sm text-rose-300">{err}</p>
         <button className={`${btn} w-full`} disabled={busy}>{reg ? 'Create account' : 'Log in'}</button>
